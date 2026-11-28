@@ -68,9 +68,13 @@ godot --headless --path . --script res://addons/scene_dependency_map/cli/sdm_cli
 | `--format=json,md,html` | Which exports to write (default: all three) |
 | `--deep=<n>` | Deep-chain threshold in steps (default 8) |
 | `--fail-on=missing,cycles,unused,deep,hubs,errors` | Exit with code 2 if any listed problem is found |
-| `--help` | Print a pointer to the option list |
+| `--help` | Print the option list |
 
-Exit codes: `0` = clean or no `--fail-on` match · `2` = a `--fail-on` problem was found · `3` = the scan itself failed.
+Exit codes: 0 = complete; 2 = a requested check found a problem; 3 = scanning or writing a report failed; 64 = invalid option.
+
+For local AI, pass --format=json and read dependency_map.json from the selected
+output folder. Review the process exit code before using the file; a failed
+scan can leave reports from a previous run in that folder.
 
 ## What counts as a dependency
 
