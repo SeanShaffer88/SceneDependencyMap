@@ -37,7 +37,7 @@ No placeholder images are used in the meantime.
 
 ## Install
 
-1. Copy the `addons/scene_dependency_map` folder into your project's `addons/` folder. (Or unzip `SceneDependencyMap-Addon-v1.0.0.zip` into your project root — it contains just that folder.)
+1. Copy the `addons/scene_dependency_map` folder into your project's `addons/` folder. (Or unzip `SceneDependencyMap-Addon-v1.0.1.zip` into your project root — it contains just that folder.)
 2. In Godot: **Project → Project Settings → Plugins**, enable **Scene Dependency Map**.
 3. The **Dependency Map** dock appears on the right and scans your project automatically. You can also re-scan from **Project → Tools → Scene Dependency Map: Scan Project**.
 
