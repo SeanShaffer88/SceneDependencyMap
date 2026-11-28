@@ -22,4 +22,23 @@ else
   code=$?
   [ "$code" -eq 2 ] || { echo "FAIL: expected exit 2, got $code"; exit 1; }
 fi
+cli() {
+  "$GODOT" --headless --path . --script res://addons/scene_dependency_map/cli/sdm_cli.gd -- "$@"
+}
+expect_failure() {
+  expected="$1"
+  shift
+  if cli "$@"; then
+    echo "FAIL: expected exit code $expected for $*"
+    exit 1
+  else
+    code=$?
+    [ "$code" -eq "$expected" ] || { echo "FAIL: expected $expected, got $code for $*"; exit 1; }
+  fi
+}
+echo "== CLI rejects invalid options and failed exports =="
+expect_failure 64 --format=csv
+expect_failure 64 --fail-on=unknown
+expect_failure 64 --deep=invalid
+expect_failure 3 --out=res://dependency_reports/dependency_map.json --format=json
 echo "ALL GATE CHECKS PASSED"
