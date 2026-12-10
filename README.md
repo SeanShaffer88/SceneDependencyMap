@@ -1,5 +1,14 @@
 # Scene Dependency Map
 
+See how scenes, scripts, and resources connect in a Godot project.
+
+Download the add-on ZIP and turn it on in Godot. Start with the graph for one scene.
+
+[Downloads](https://github.com/SeanShaffer88/SceneDependencyMap/releases)
+
+<details>
+<summary>Full guide and reference</summary>
+
 A Godot 4 editor plugin that draws a map of how your scenes, scripts, resources and autoloads connect — and flags unused files, missing files, dependency cycles, deep chains and risky hub files before they break your game.
 
 ## TL;DR
@@ -143,3 +152,5 @@ MIT — see `LICENSE`.
 ## Credits
 
 Built for Godot 4. Uses only the Godot engine's own APIs; no third-party code.
+
+</details>
