@@ -2,12 +2,29 @@
 
 See how scenes, scripts, and resources connect in a Godot project.
 
+**On this page:** [Start here](#start-here) · [Guide](#help-and-reference)
+
+## Start here
+
 Download the add-on ZIP and turn it on in Godot. Start with the graph for one scene.
 
 [Downloads](https://github.com/SeanShaffer88/SceneDependencyMap/releases)
 
+## Requirements
+
+- Godot **4.3** (verified). Godot 4.2 is expected to work — the APIs used (`GraphEdit`, `ConfigFile`, `RegEx`, `DirAccess`) are all present in 4.2 — but this is **to be confirmed** by a test run.
+- No third-party dependencies. No network access is used at any point.
+
+## Install
+
+1. Copy the `addons/scene_dependency_map` folder into your project's `addons/` folder. (Or unzip `SceneDependencyMap-Addon-v1.0.1.zip` into your project root — it contains just that folder.)
+2. In Godot: **Project → Project Settings → Plugins**, enable **Scene Dependency Map**.
+3. The **Dependency Map** dock appears on the right and scans your project automatically. You can also re-scan from **Project → Tools → Scene Dependency Map: Scan Project**.
+
+## Help and reference
+
 <details>
-<summary>Full guide and reference</summary>
+<summary>Usage and troubleshooting</summary>
 
 A Godot 4 editor plugin that draws a map of how your scenes, scripts, resources and autoloads connect — and flags unused files, missing files, dependency cycles, deep chains and risky hub files before they break your game.
 
@@ -38,17 +55,6 @@ Real captures are still to be taken on a Windows machine with the plugin install
 3. The exported HTML map in a browser with "risks only" turned on.
 
 No placeholder images are used in the meantime.
-
-## Requirements
-
-- Godot **4.3** (verified). Godot 4.2 is expected to work — the APIs used (`GraphEdit`, `ConfigFile`, `RegEx`, `DirAccess`) are all present in 4.2 — but this is **to be confirmed** by a test run.
-- No third-party dependencies. No network access is used at any point.
-
-## Install
-
-1. Copy the `addons/scene_dependency_map` folder into your project's `addons/` folder. (Or unzip `SceneDependencyMap-Addon-v1.0.1.zip` into your project root — it contains just that folder.)
-2. In Godot: **Project → Project Settings → Plugins**, enable **Scene Dependency Map**.
-3. The **Dependency Map** dock appears on the right and scans your project automatically. You can also re-scan from **Project → Tools → Scene Dependency Map: Scan Project**.
 
 ## How to use
 
@@ -117,14 +123,6 @@ PROJECT_RULES.md               project rule sheet
 
 The root of this repo is itself a Godot project: open it and the dock scans the `demo/` fixture, which deliberately contains an unused scene/script/asset, a dead two-scene cycle, a live two-scene instancing cycle, a 14-step deep chain, a scene referencing two missing files, a hub autoload used by six scripts, a script coupled to three autoloads, and an autoload that preloads a scene.
 
-## Tests
-
-```sh
-sh tests/run_tests.sh /path/to/godot
-```
-
-The gate imports the project (Godot itself then reports the fixture's cycle and missing files as engine errors — expected), runs the 31-check scanner suite, runs the CLI in all three formats, and verifies the `--fail-on` CI gate exits with code 2 on the fixture. Current status: **31/31 checks pass** on Godot 4.3.stable.
-
 ## Troubleshooting
 
 - **A file I load at run time is flagged unused.** Its path is probably built from pieces at run time. Either load it once through a literal `preload()` somewhere reachable, or treat the flag as a prompt to check, not proof.
@@ -152,5 +150,18 @@ MIT — see `LICENSE`.
 ## Credits
 
 Built for Godot 4. Uses only the Godot engine's own APIs; no third-party code.
+
+</details>
+
+<details>
+<summary>Build, tests and automation</summary>
+
+## Tests
+
+```sh
+sh tests/run_tests.sh /path/to/godot
+```
+
+The gate imports the project (Godot itself then reports the fixture's cycle and missing files as engine errors — expected), runs the 31-check scanner suite, runs the CLI in all three formats, and verifies the `--fail-on` CI gate exits with code 2 on the fixture. Current status: **31/31 checks pass** on Godot 4.3.stable.
 
 </details>
